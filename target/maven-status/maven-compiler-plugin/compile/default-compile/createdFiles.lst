@@ -1,0 +1,5 @@
+ru\yandex\practicum\config\RestConfig.class
+ru\yandex\practicum\model\Courier.class
+ru\yandex\practicum\model\DuplicateCourier.class
+ru\yandex\practicum\model\Order.class
+ru\yandex\practicum\steps\CourierSteps.class

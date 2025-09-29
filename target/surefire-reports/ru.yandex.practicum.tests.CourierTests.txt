@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: ru.yandex.practicum.tests.CourierTests
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 8.438 s <<< FAILURE! - in ru.yandex.practicum.tests.CourierTests
+shouldCreateCourierTest(ru.yandex.practicum.tests.CourierTests)  Time elapsed: 5.371 s  <<< FAILURE!
+java.lang.AssertionError: 
+1 expectation failed.
+Expected status code <201> but was <409>.
+
+	at ru.yandex.practicum.tests.CourierTests.shouldCreateCourierTest(CourierTests.java:34)
+
+shouldCreateCourierDuplicate(ru.yandex.practicum.tests.CourierTests)  Time elapsed: 2.11 s  <<< FAILURE!
+java.lang.AssertionError: 
+1 expectation failed.
+JSON path message doesn't match.
+Expected: is "Ётот логин уже используетс€"
+  Actual: Ётот логин уже используетс€. ѕопробуйте другой.
+
+	at ru.yandex.practicum.tests.CourierTests.shouldCreateCourierDuplicate(CourierTests.java:44)
+
