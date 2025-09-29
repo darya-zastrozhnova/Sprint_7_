@@ -47,8 +47,18 @@ public class CourierSteps {
     }
 
     @Step
-    public ValidatableResponse createCourierWithoutRequiredFields() {
+    public ValidatableResponse createCourierWithoutLogin(DuplicateCourier duplicateCourier) {
         return given()
+                .body(duplicateCourier)
+                .when()
+                .post(COURIER)
+                .then();
+    }
+
+    @Step
+    public ValidatableResponse createCourierWithoutPassword(DuplicateCourier duplicateCourier) {
+        return given()
+                .body(duplicateCourier)
                 .when()
                 .post(COURIER)
                 .then();

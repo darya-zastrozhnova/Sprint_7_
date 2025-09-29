@@ -47,9 +47,17 @@ public class OrderTests extends BaseTest {
 
     @After
     public void tearDown() {
-        Integer id = courierSteps.orderCreation(order)
-                .extract()
-                .path("track");
-        courierSteps.cancelOrder(id.toString());
+        String track = "track";
+        courierSteps.cancelOrder(track);
     }
+
+
+
+//    @After
+//    public void tearDown() {
+//        Integer id = courierSteps.orderCreation(order)
+//                .extract()
+//                .path("track");
+//        courierSteps.cancelOrder(id.toString());
+//    }
 }

@@ -13,6 +13,8 @@ public class CourierTests extends BaseTest {
     private CourierSteps courierSteps = new CourierSteps();
     private Courier courier;
     private DuplicateCourier duplicateCourier;
+    private DuplicateCourier createCourierWithoutLogin;
+    private DuplicateCourier createCourierWithoutPassword;
 
 
     @Before
@@ -23,6 +25,12 @@ public class CourierTests extends BaseTest {
         duplicateCourier = new DuplicateCourier();
         duplicateCourier.setPassword(courier.getPassword());
         duplicateCourier.setLogin(courier.getLogin());
+        createCourierWithoutLogin = new DuplicateCourier();
+        createCourierWithoutLogin.setLogin("");
+        createCourierWithoutLogin.setPassword(RandomStringUtils.randomAlphabetic(12));
+        createCourierWithoutPassword = new DuplicateCourier();
+        createCourierWithoutPassword.setLogin(RandomStringUtils.randomAlphabetic(12));
+        createCourierWithoutPassword.setPassword("");
         courierSteps
                 .createCourier(courier);
     }
@@ -45,13 +53,20 @@ public class CourierTests extends BaseTest {
     }
 
     @Test
-    public void createCourierWithoutRequiredFields() {
+    public void shouldNotCreateCourierWithoutLogin() {
         courierSteps
-                .createCourierWithoutRequiredFields()
+                .createCourierWithoutLogin(createCourierWithoutLogin)
                 .statusCode(400)
                 .body("message", is ("Недостаточно данных для создания учетной записи"));
     }
 
+    @Test
+    public void shouldNotCreateCourierWithoutPassword() {
+        courierSteps
+                .createCourierWithoutPassword(createCourierWithoutPassword)
+                .statusCode(400)
+                .body("message", is ("Недостаточно данных для создания учетной записи"));
+    }
     @After
     public void tearDown() {
         Integer id = courierSteps.login(courier)
